@@ -306,6 +306,88 @@
                 <span class="tag">駕馭工程 Harness Engineering</span>
             </div>
 
+            <h3 style="text-align: center;">智慧製造研究地圖 Smart Manufacturing Research Map</h3>
+            <div class="smfg-map">
+                <svg id="smfg-svg" role="img" aria-label="智慧製造研究地圖：七大類與各子領域"></svg>
+                <div id="smfg-tip" class="smfg-tip" hidden></div>
+            </div>
+            <style>
+                .smfg-map svg { width: 100%; max-width: 900px; height: auto; display: block; margin: 0 auto; }
+                .smfg-map .smfg-bg { stroke: #fff; stroke-width: 1; }
+                .smfg-map .smfg-sub:hover .smfg-bg, .smfg-map .smfg-sub.on .smfg-bg { fill-opacity: 0.3; }
+                .smfg-map .smfg-code { font-size: 13px; fill: #555; pointer-events: none; }
+                .smfg-map .smfg-group { font-size: 26px; font-weight: bold; pointer-events: none; }
+                .smfg-map .smfg-hub-text { fill: #fff; font-weight: bold; font-size: 26px; pointer-events: none; }
+                .smfg-tip { position: fixed; z-index: 10; pointer-events: none; max-width: 300px; padding: 8px 10px;
+                            background: rgba(30, 30, 30, 0.92); color: #fff; border-radius: 6px; font-size: 14px; line-height: 1.5; }
+                .smfg-tip .smfg-tip-group { font-size: 12px; color: #ccc; }
+            </style>
+            <script>
+                /* 資料由 D:\SmartMfgMap\tools\export_personal_map.py --write 產生：只有大類名稱、子領域代碼與相對長度（0～1），沒有篇數。 */
+                /* SMFG-DATA-BEGIN */ var SMFG_GROUPS = [{"no":1,"name":"產品、製程與產線工程","subs":[["1.01",0.49],["1.02",0.26],["1.03",0.53],["1.04",0.32],["1.05",0.13],["1.06",0.39],["1.07",0.53],["1.08",0.51],["1.09",0.39],["1.10",0.19],["1.11",0.47],["1.12",0.13]]},{"no":2,"name":"生產規劃、物流與供應鏈","subs":[["2.01",0.29],["2.02",0.32],["2.03",0.0],["2.04",0.91],["2.05",0.51],["2.06",0.19],["2.07",0.35],["2.08",0.23],["2.09",0.19],["2.10",0.19],["2.11",0.51],["2.12",0.26]]},{"no":3,"name":"設備運轉、控制與維護","subs":[["3.01",0.57],["3.02",0.72],["3.03",0.47],["3.04",0.49],["3.05",0.94],["3.06",0.49],["3.07",0.45],["3.08",0.95],["3.09",0.49],["3.10",0.47],["3.11",0.62],["3.12",0.0],["3.13",0.78]]},{"no":4,"name":"品質處置、安全與合規","subs":[["4.01",0.39],["4.02",0.26],["4.03",1.0],["4.04",0.51],["4.05",0.44],["4.06",0.23],["4.07",0.29],["4.08",0.0],["4.09",0.0],["4.10",0.45],["4.11",0.26],["4.12",0.39],["4.13",0.63]]},{"no":5,"name":"製造資訊系統、資料與知識服務","subs":[["5.01",0.53],["5.02",0.82],["5.03",0.39],["5.04",0.57],["5.05",0.49],["5.06",0.29],["5.07",0.71],["5.08",0.32],["5.09",0.71],["5.10",0.32],["5.11",0.19]]},{"no":6,"name":"人員協作、授權與組織導入","subs":[["6.01",0.39],["6.02",0.26],["6.03",0.32],["6.04",0.26],["6.05",0.0],["6.06",0.26],["6.07",0.45],["6.08",0.0],["6.09",0.19],["6.10",0.42],["6.11",0.0],["6.12",0.23]]},{"no":7,"name":"能源、環境與循環製造","subs":[["7.01",0.29],["7.02",0.19],["7.03",0.13],["7.04",0.35],["7.05",0.13],["7.06",0.26],["7.07",0.26],["7.08",0.0],["7.09",0.42],["7.10",0.19]]}]; /* SMFG-DATA-END */
+                (function () {
+                    var COLORS = { 1: "#2A78D6", 2: "#EB6834", 3: "#1BAF7A", 4: "#EDA100", 5: "#E87BA4", 6: "#008300", 7: "#6250D6" };
+                    var NS = "http://www.w3.org/2000/svg", CX = 500, CY = 500, R0 = 70, R = 400, GAP = 0.012;
+                    var svg = document.getElementById("smfg-svg"), tip = document.getElementById("smfg-tip");
+                    var info = {};
+
+                    function el(tag, attrs, text) {
+                        var e = document.createElementNS(NS, tag);
+                        for (var k in attrs) e.setAttribute(k, attrs[k]);
+                        if (text !== undefined) e.textContent = text;
+                        return e;
+                    }
+                    function pt(r, a) { return [CX + r * Math.sin(a), CY - r * Math.cos(a)]; }
+                    function wedge(r1, r2, a1, a2) {
+                        var p1 = pt(r2, a1), p2 = pt(r2, a2), p3 = pt(r1, a2), p4 = pt(r1, a1);
+                        return "M" + p1 + " A" + r2 + "," + r2 + " 0 0 1 " + p2 + " L" + p3 + " A" + r1 + "," + r1 + " 0 0 0 " + p4 + " Z";
+                    }
+
+                    svg.setAttribute("viewBox", "-380 -50 1760 1110");
+                    var span = 2 * Math.PI / SMFG_GROUPS.length;
+                    SMFG_GROUPS.forEach(function (g, i) {
+                        var color = COLORS[g.no] || "#888", a0 = i * span + GAP / 2, step = (span - GAP) / g.subs.length;
+                        g.subs.forEach(function (s, j) {
+                            var code = s[0], ratio = s[1], a1 = a0 + j * step, a2 = a1 + step;
+                            info[code] = { group: g.no + " " + g.name };
+                            var node = el("g", { "class": "smfg-sub", "data-code": code });
+                            node.appendChild(el("path", { d: wedge(R0, R, a1, a2), fill: color, "fill-opacity": 0.12, "class": "smfg-bg" }));
+                            if (ratio > 0) node.appendChild(el("path", { d: wedge(R0, R0 + (R - R0) * ratio, a1, a2), fill: color, "fill-opacity": 0.85 }));
+                            var lp = pt(R + 18, (a1 + a2) / 2);
+                            node.appendChild(el("text", { x: lp[0], y: lp[1], "class": "smfg-code", "text-anchor": "middle", "dominant-baseline": "middle" }, code));
+                            svg.appendChild(node);
+                        });
+                        var mid = i * span + span / 2, tp = pt(R + 70, mid), sin = Math.sin(mid);
+                        svg.appendChild(el("text", { x: tp[0], y: tp[1], "class": "smfg-group", fill: color,
+                            "text-anchor": sin > 0.2 ? "start" : sin < -0.2 ? "end" : "middle" }, g.no + " " + g.name));
+                    });
+                    var hub = el("g", { "class": "smfg-sub", "data-code": "Ω" });
+                    hub.appendChild(el("circle", { cx: CX, cy: CY, r: R0, fill: "#3a3a3a", "class": "smfg-bg" }));
+                    hub.appendChild(el("text", { x: CX, y: CY, "class": "smfg-hub-text", "text-anchor": "middle", "dominant-baseline": "middle" }, "Harness"));
+                    svg.appendChild(hub);
+                    info["Ω"] = { group: "靶心" };
+
+                    /* 滑過（或手機點一下）只顯示提示，不連到任何地方 */
+                    function show(e) {
+                        var node = e.target.closest ? e.target.closest("[data-code]") : null;
+                        if (!node) { tip.hidden = true; return; }
+                        var code = node.getAttribute("data-code"), g = document.createElement("div"), c = document.createElement("div");
+                        g.className = "smfg-tip-group";
+                        g.textContent = info[code].group;
+                        c.textContent = code === "Ω" ? "Harness" : "子領域 " + code;
+                        tip.replaceChildren(g, c);
+                        tip.hidden = false;
+                        tip.style.left = Math.min(e.clientX + 14, window.innerWidth - 220) + "px";
+                        tip.style.top = (e.clientY + 14) + "px";
+                    }
+                    svg.addEventListener("mousemove", show);
+                    svg.addEventListener("click", show);
+                    svg.addEventListener("mouseleave", function () { tip.hidden = true; });
+                    document.addEventListener("click", function (e) { if (!svg.contains(e.target)) tip.hidden = true; });
+                    window.addEventListener("scroll", function () { tip.hidden = true; }, { passive: true });
+                })();
+            </script>
+
             <h3>既有專長 Established Expertise</h3>
             <div class="tag-list">
                 <span class="tag">小樣本學習 Small-Sample Learning</span>

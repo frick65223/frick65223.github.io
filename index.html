@@ -577,6 +577,7 @@
 
     <footer>
         &copy; 2026 陳建智 Chien-Chih Chen &nbsp;|&nbsp; 國立勤益科技大學 資訊管理系
+        <span id="gc-total" hidden>&nbsp;|&nbsp; 累計瀏覽 <span id="gc-total-n"></span> 次</span>
     </footer>
 
 
@@ -603,6 +604,19 @@
 
             if (links.length) showTab(links[0].getAttribute('href').slice(1));
         })();
+    </script>
+    <!-- 瀏覽統計：GoatCounter（不用 cookie、不追蹤個人；後台 https://frick65223.goatcounter.com ） -->
+    <script data-goatcounter="https://frick65223.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+    <script>
+        /* 頁尾「累計瀏覽 N 次」：讀全站累計；讀不到（例如後台沒開公開計數）就不顯示 */
+        fetch("https://frick65223.goatcounter.com/counter/TOTAL.json")
+            .then(function (r) { return r.ok ? r.json() : null; })
+            .then(function (d) {
+                if (!d || !d.count) return;
+                document.getElementById("gc-total-n").textContent = d.count;
+                document.getElementById("gc-total").hidden = false;
+            })
+            .catch(function () {});
     </script>
 </body>
 </html>
